@@ -1,0 +1,33 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Build and check x64
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile the Windows application
+        run: |
+          ./src/Build.ps1
+          (Get-Item ./src/Umbra.exe).VersionInfo | Format-List ProductName, FileVersion
+      - name: Run isolated desktop checks
+        run: |
+          ./src/Build.ps1 -Check
+          ./src/Checks.exe
+          if ($LASTEXITCODE -ne 0) { throw "Checks failed" }

@@ -1,0 +1,37 @@
+# Local builds, test data, and user-specific settings
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+*.user
+*.suo
+.vs/
+obj/
+bin/
+build/
+out/
+fixture/
+Thumbs.db
+.DS_Store
+
+# Never commit VPN profiles or credentials
+*.ovpn
+*.conf
+*.bin
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.csr
+*.jks
+*.der
+*.kdbx
+*.env
+.env*
+preferences.json
+profiles.json
+auth.txt
+secrets/
+*.new

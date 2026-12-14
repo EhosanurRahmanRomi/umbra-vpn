@@ -1,0 +1,34 @@
+14|Japan · JP-Osaka
+18|Japan · JP-Tokiyo
+1|Singapore · SG-1
+2|Singapore · SG-2
+16|Singapore · SG-3
+15|Singapore · SG-4
+17|Singapore · SG-5
+26|Singapore · SG-premium-1
+27|Singapore · SG-Premium-2
+28|Singapore · SG-Premium-3
+29|Singapore · SG-Premium-4
+30|Singapore · SG-Premium-5
+31|Japan · tyo-Premium-1
+32|Japan · tyo-premium-2
+25|Bangladesh · Gaming/VoIP
+35|India · Chennai-premium
+21|India · IN_chennai
+4|India · Mumbai
+33|India · mumbai-premium
+34|India · Mumbai-premium2
+5|USA · Los Angeles
+24|United Kingdom · UK-London
+19|USA · US-Chicago
+20|USA · US-Miami
+22|Australia · AUS-1
+3|Germany · De-Frankfurt
+39|South Korea · Seoul KR
+37|Netherlands · Amsterdam
+10|Brazil · BR-São Paulo
+11|Canada · CA-Toronto
+23|France · FR-Paris
+12|Indonesia · ID-Jakarta
+38|Maxico · Maxico City
+13|Italy · IT-Milan

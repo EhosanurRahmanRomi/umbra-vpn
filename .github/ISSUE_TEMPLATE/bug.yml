@@ -1,0 +1,38 @@
+name: Report a bug
+description: Report a reproducible app or connection issue using sanitized details.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Never upload VPN profiles, passwords, private keys, real IP addresses or unredacted logs. Use private vulnerability reporting for security issues.
+  - type: input
+    id: version
+    attributes:
+      label: Umbra version, Windows version and OpenVPN version
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app is affected?
+      options:
+        - Profile import or storage
+        - Connection or switching
+        - DNS or diagnostics
+        - Window or system tray
+        - Rendering or performance
+        - Build or tests
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use placeholders for names and addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
