@@ -25,7 +25,11 @@ jobs:
       - name: Compile the Windows application
         run: |
           ./src/Build.ps1
-          (Get-Item ./src/Umbra.exe).VersionInfo | Format-List ProductName, FileVersion
+          $info = (Get-Item ./src/Umbra.exe).VersionInfo
+          $info | Format-List ProductName, FileVersion
+          [xml]$manifest = Get-Content -Raw ./src/app.manifest
+          if ($info.FileVersion -ne $manifest.assembly.assemblyIdentity.version) { throw "Inconsistent assembly versions" }
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $info.FileVersion -ne ($env:GITHUB_REF_NAME.TrimStart("v") + ".0")) { throw "Tag does not match the executable version" }
       - name: Run isolated desktop checks
         run: |
           ./src/Build.ps1 -Check

@@ -14,8 +14,8 @@ using System.Reflection;
 using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("Umbra VPN")]
 [assembly: AssemblyProduct("Umbra VPN")]
-[assembly: AssemblyVersion("1.1.1.1")]
-[assembly: AssemblyFileVersion("1.1.1.1")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]
 namespace Umbra {
 internal partial class Desktop:Window {
     [DllImport("dwmapi.dll")]static extern int DwmSetWindowAttribute(IntPtr hwnd,int a,ref int value,int size);
