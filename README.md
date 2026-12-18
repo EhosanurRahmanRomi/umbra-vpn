@@ -17,12 +17,12 @@
 
 ## Start a connection
 
-1. Install [OpenVPN Community for Windows](https://openvpn.net/community/) with the Interactive Service and TAP driver. Umbra runs on Windows x64 with .NET Framework 4.8.
+1. Install [OpenVPN Community for Windows](https://openvpn.net/community/) with the Interactive Service and TAP driver. Umbra runs on Windows x64 with .NET Framework 4.8. Approve the Windows administrator prompt to start the Interactive Service on demand. Umbra switches a disabled Interactive Service to Manual if necessary.
 2. Download the [latest release](https://github.com/EhosanurRahmanRomi/umbra-vpn/releases/latest), compare its SHA-256 checksum and open **Umbra.exe** as your normal user. The executable is unsigned.
 3. Drop a self-contained `.ovpn` file into the window or press **Ctrl + O**. Select the profile and use the center power button.
 4. Open **Activity** to check which adapter Windows uses for two IPv4 destinations and which DNS servers are active.
 
-**Closing the window disconnects the tunnel.** Minimize to keep it running. Umbra has no system kill switch or per-app routing. Network traffic can resume outside the VPN when a connection drops or changes.
+**Closing the window disconnects the tunnel and stops the Interactive Service when Umbra started it.** Minimize to keep it running. Umbra has no system kill switch or per-app routing. Network traffic can resume outside the VPN when a connection drops or changes.
 
 ## Inside the app
 
@@ -36,7 +36,7 @@
 
 ## Design decisions
 
-- **One window.** The desktop app opens the installed OpenVPN engine through its Windows service. No second GUI is required.
+- **One window.** Umbra starts the installed OpenVPN engine through the Interactive Service. Its temporary helper exits after the session ends.
 - **Profiles stay local.** Windows DPAPI protects the saved library under your current Windows account. A temporary session file is removed during startup. Read the [data and trust boundaries](SECURITY.md) before importing profiles.
 - **Diagnostics are explicit.** Route and DNS checks use Windows APIs. Only the public IP button contacts ipify. A copied summary leaves out addresses, profile names and keys.
 - **The sky is generated in C#.** [Astronomy.cs](src/Astronomy.cs) renders the disk texture. [Orbit.cs](src/Orbit.cs) draws the stars and light trails. Animation slows when the window loses focus and pauses when minimized.

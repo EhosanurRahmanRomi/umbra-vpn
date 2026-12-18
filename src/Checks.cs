@@ -50,6 +50,13 @@ internal partial class Desktop {
         Ask=q=>false;
         Directory.CreateDirectory(Preferences.Root);
         Ok(!Online && !Busy && p.Current==null,"Empty start");Shot("empty");
+        Ok(ServiceSession.RunHelper(new[]{"--service-session"})==2 &&
+           ServiceSession.RunHelper(new[]{"--service-session","0","1",Guid.Empty.ToString("N")})==2,
+           "Service helper rejects invalid session requests before opening the SCM");
+        bool canceled=false;
+        try { using(ServiceSession.Acquire(new CancellationToken(true))){} }
+        catch(OperationCanceledException){canceled=true;}
+        Ok(canceled,"Canceled connection never requests a service or elevation");
         Ok(Preferences.Load().Profiles.Count==0,"New accounts start with an empty profile library");
         Ok(brand.IsFrozen,"Window uses an immutable cached logo");
         var selected=new Profile{Id="server-12",ServerId=12,Name="Indonesia · ID-Jakarta"};

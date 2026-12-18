@@ -1,5 +1,23 @@
 # What was tested
 
+## Umbra 1.1.2
+
+The Windows x64 release and isolated test host compiled locally. **71 offline checks passed**, including rejection of invalid service-helper arguments and cancellation before service acquisition.
+
+Live tests with OpenVPN Community 2.7.10 on Windows verified service startup with explicit administrator consent, real connection state, adapter routes, and normal window-close cleanup.
+
+| Test | Observed result |
+| --- | --- |
+| Launch and close while idle | No Umbra or OpenVPN processes remained. |
+| First on-demand connection | The Interactive Service changed from Disabled to Manual and started only when required. The legacy automatic OpenVPN service stayed inactive. |
+| Unresponsive provider endpoint | The connection timed out and its engine, helper, and service exited. |
+| First successful live tunnel | Windows showed both IPv4 half-default routes and an active TAP adapter. Closing the window cleared the routes and all VPN processes within 1.41 seconds. |
+| Second successful live tunnel | An HTTPS request bound to the TAP address returned HTTP 200. Closing the window stopped both OpenVPN services, removed both routes, and left zero Umbra or OpenVPN processes within 0.92 seconds. |
+
+The test PC ended with the Interactive Service stopped and configured for Manual startup, the legacy OpenVPN service stopped and disabled, and the separate OpenVPN GUI startup entry absent. Umbra preserves services that another client had already started. The GUI startup preference was changed separately on the test PC.
+
+These are two successful live connection and normal-close trials on one Windows system. Server availability varies. Unexpected process termination, reboot behavior and all providers were outside the live trial.
+
 ## Umbra 1.1.1
 
 The Windows x64 application and its test host compiled locally. **69 checks passed** against isolated preferences and a 34-location sample catalogue. The [Windows workflow](../.github/workflows/windows.yml) builds the application and runs the [same checks](../src/Checks.cs) on pushes and pull requests.

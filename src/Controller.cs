@@ -14,8 +14,8 @@ using System.Reflection;
 using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("Umbra VPN")]
 [assembly: AssemblyProduct("Umbra VPN")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.1.2.0")]
+[assembly: AssemblyFileVersion("1.1.2.0")]
 namespace Umbra {
 internal partial class Desktop:Window {
     [DllImport("dwmapi.dll")]static extern int DwmSetWindowAttribute(IntPtr hwnd,int a,ref int value,int size);
@@ -173,9 +173,13 @@ internal partial class Desktop:Window {
     }
     async void Run(string config,bool retried){
         bool awaitRetry=false;
+        ServiceSession service=null;
         var token=new CancellationTokenSource();session=token;desired=p.Resolvers();pendingDns=p.DnsName;activeDnsKey=DnsKey;phase="Connecting";Reset();Navigate("Overview");
         try{
             if(config==null)config=await Provider.Connector.Open(p.Current.ServerId,desired,token.Token);
+            token.Token.ThrowIfCancellationRequested();
+            NoOtherTunnel();
+            service=await Task.Run(()=>ServiceSession.Acquire(token.Token));
             token.Token.ThrowIfCancellationRequested();
             NoOtherTunnel();
             var engine=new Tunnel();
@@ -191,9 +195,14 @@ internal partial class Desktop:Window {
                 awaitRetry=true;
             }else if(!token.IsCancellationRequested || e is Notice)error=e is OperationCanceledException?"Provider timed out. Try again or select an imported profile.":Explain(e);
         }
-        finally{
-            if(!awaitRetry)Finish(token);
+        if(service!=null){
+            try{await Task.Run(()=>service.Dispose());}
+            catch(Exception ex){
+                error=Explain(ex);awaitRetry=false;
+                if(quitting)MessageBox.Show(this,error,"Umbra VPN",MessageBoxButton.OK,MessageBoxImage.Warning);
+            }
         }
+        if(!awaitRetry)Finish(token);
         if(awaitRetry){
             try{await Task.Delay(5000,token.Token);}catch(OperationCanceledException){}
             bool retry=!token.IsCancellationRequested && p.Retry && !quitting;
@@ -203,14 +212,16 @@ internal partial class Desktop:Window {
     }
 }
 class Entry {
-    [STAThread]static void Main(string[] args){
+    [STAThread]static int Main(string[] args){
+        if(args.Length>0 && args[0]=="--service-session") return ServiceSession.RunHelper(args);
         bool own;
         using(var m=new Mutex(true,@"Local\UmbraVPN-1",out own)){
-            if(!own){MessageBox.Show("Umbra is running. Open it from the notification area.","Umbra VPN");return;}
+            if(!own){MessageBox.Show("Umbra is running. Open it from the notification area.","Umbra VPN");return 1;}
             try{Tunnel.Clean();var app=new Application();var w=new Desktop(Preferences.Load());if(((args.Length==1 && args[0]=="--connect-last") || (args.Length==0 && w.p.AutoConnect)) && w.p.Current!=null)w.Loaded+=(s,e)=>w.Dispatcher.BeginInvoke(new Action(()=>w.Guard(w.Power)));app.Run(w);}
             catch(Exception e){MessageBox.Show(e is Notice?e.Message:"Umbra could not start. Check your Windows account and local app folder.","Umbra VPN");}
             finally{m.ReleaseMutex();}
         }
+        return 0;
     }
 }
 }

@@ -6,7 +6,8 @@
 2. [Library.cs](../src/Library.cs) loads an imported profile or a saved location reference. For linked locations, [Connector.cs](../src/Connector.cs) checks availability and existing authorization before requesting a fresh provider profile.
 3. [Policy.cs](../src/Policy.cs) constructs a restricted client configuration. It translates legacy cipher lists, rejects unsupported directives and applies the chosen DNS settings.
 4. [Tunnel.cs](../src/Tunnel.cs) sends a startup request to the [Windows Interactive Service](https://github.com/OpenVPN/openvpn/blob/v2.7.10/doc/interactive-service-notes.rst). A password-protected loopback [management connection](https://github.com/OpenVPN/openvpn/blob/v2.7.10/doc/management-notes.txt) provides state changes and byte counts. A temporary profile is removed after startup authentication or on failure.
-5. The dashboard shows session events and [Activity.cs](../src/Activity.cs) samples counters and checks local route and DNS state. Window close cancels the session and waits for cleanup.
+5. [ServiceSession.cs](../src/ServiceSession.cs) acquires a session-scoped Interactive Service lease after profile validation. Windows elevates a helper, which owns the service if it started it. The desktop requests shutdown after the tunnel exits, and the helper also observes the desktop process exit.
+6. The dashboard shows session events and [Activity.cs](../src/Activity.cs) samples counters and checks local route and DNS state. Window close cancels the session and waits for cleanup.
 
 ## Drawing the accretion disk
 

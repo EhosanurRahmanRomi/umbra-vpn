@@ -81,7 +81,7 @@ internal partial class Desktop {
         var dns=Txt(d,p.DnsName,532,25,15,violet,true,390);dns.TextAlignment=TextAlignment.Right;Glyph(d,"more",947,29,19,violet);
         Hit(Surface,"DNS resolver",d,60,491,1000,78,()=>Navigate("DNS"),violet,19);
         Box(Surface,60,586,1000,110,18,"#DB0F101B",edge);
-        Txt(Surface,"Umbra VPN   /   1.1.1    ·    "+(Tunnel.Installed?"OpenVPN detected":"OpenVPN required")+"    ·    Manual updates",84,599,16,fg,true);
+        Txt(Surface,"Umbra VPN   /   1.1.2    ·    "+(Tunnel.Installed?"OpenVPN detected":"OpenVPN required")+"    ·    Manual updates",84,599,16,fg,true);
         Txt(Surface,"Ctrl + 1–4   Pages          Ctrl + F   Find profile          Ctrl + O   Import          Esc   Back",84,629,14,soft);
         Txt(Surface,"No kill switch or per-app exclusions. Traffic can return to the regular network during a reconnect.",84,655,14,soft);
     }

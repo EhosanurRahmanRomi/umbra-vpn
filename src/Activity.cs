@@ -150,7 +150,7 @@ internal partial class Desktop {
         }
     }
     string Summary(){
-        return "Umbra VPN 1.1.1"+Environment.NewLine+"OpenVPN installed = "+Tunnel.Installed+Environment.NewLine+"State = "+phase+
+        return "Umbra VPN 1.1.2"+Environment.NewLine+"OpenVPN installed = "+Tunnel.Installed+Environment.NewLine+"State = "+phase+
             Environment.NewLine+routeInfo+Environment.NewLine+(dnsInfo??"DNS unchecked").Split('·')[0].Trim()+Environment.NewLine+"Time = "+timerLabel.Text;
     }
     void CopyStatus(){

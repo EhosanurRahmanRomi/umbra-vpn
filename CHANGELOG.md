@@ -1,5 +1,10 @@
 # Change history
 
+## 1.1.2 · On-demand OpenVPN service
+
+- Start the Interactive Service with Windows administrator consent only when a validated connection needs it. A disabled Interactive Service is switched to Manual.
+- Release the owned Interactive Service on disconnect or window exit. The temporary helper also watches the desktop process for unexpected exit.
+
 ## 1.1.1 · First public release
 
 - New Windows accounts start with an empty profile library. Existing saved Umbra profiles remain available.

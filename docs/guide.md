@@ -4,7 +4,7 @@
 
 ## First launch
 
-Install [OpenVPN Community](https://openvpn.net/community/) with the Interactive Service and TAP driver. Umbra needs .NET Framework 4.8 on Windows x64. It uses the installed engine. The separate OpenVPN GUI can stay closed.
+Install [OpenVPN Community](https://openvpn.net/community/) with the Interactive Service and TAP driver. Umbra requests Windows administrator approval when it needs to start OpenVPN Interactive Service. The helper changes Disabled to Manual if necessary and stops the service when the connection ends or Umbra exits. For a dedicated Umbra installation with no OpenVPN background processes at sign-in, disable the separate OpenVPN GUI startup option and set the legacy OpenVPNService to Disabled in Windows Services. Set the Interactive Service to Manual. Umbra preserves services already running before the connection.
 
 Each release includes a SHA-256 checksum. Run the following in the download folder and compare the result with the published value. The executable is unsigned.
 
@@ -26,7 +26,7 @@ Use **Ctrl + F** to find a location. Star frequently used profiles to access the
 - **Retry once** waits five seconds after certain timeouts and lost connections. Certificate or authorization failures do not trigger this extra retry. OpenVPN also has its own transport retries. Both Umbra options start off.
 - **Ad blocking** chooses AdGuard filtering DNS. Turning it off restores the previous resolver selection when available. Applications with their own DNS can bypass this filtering.
 - **DNS resolver** offers automatic DNS, 14 presets and custom input. Supply one to four resolver addresses including at least one IPv4 address. Only IPv4 addresses are applied. Reconnect to apply pending changes.
-- **Minimize to tray** hides the window while keeping the connection active. Closing the window or choosing **Exit Umbra** ends the tunnel. Windows services and the driver remain installed.
+- **Minimize to tray** hides the window while keeping the connection active. Closing the window or choosing **Exit Umbra** ends the tunnel. The helper stops the Interactive Service when Umbra started it. Services that were already running before Umbra connected remain available to their original clients.
 
 ## Activity and troubleshooting
 
@@ -36,7 +36,7 @@ Use **Check public IP** to send an HTTPS request through the selected adapter to
 
 | Symptom | What to check |
 | --- | --- |
-| OpenVPN is unavailable | Check the Community installation, Interactive Service and TAP driver. |
+| OpenVPN is unavailable | Approve the Windows administrator prompt when connecting. If the service helper reports a failure, repair the OpenVPN Community installation. |
 | Import fails | Use an inline CA, a certificate and unencrypted inline key or inline authentication data. Interactive prompts, external key files, plug-ins and scripts are unsupported. |
 | The profile is busy | Disconnect any separate OpenVPN tunnel before starting Umbra. |
 | DNS is pending | Reconnect to apply the newly selected resolvers. |

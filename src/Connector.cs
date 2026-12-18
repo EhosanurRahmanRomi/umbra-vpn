@@ -73,7 +73,7 @@ namespace Umbra.Provider {
         static async Task<string> Read(string url,CancellationToken token) {
             using (var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false,UseProxy=false})) {
                 client.Timeout=TimeSpan.FromSeconds(14); client.MaxResponseContentBufferSize=1048576;
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("UmbraVPN/1.1.1");
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("UmbraVPN/1.1.2");
                 client.DefaultRequestHeaders.ConnectionClose=true;
                 client.DefaultRequestHeaders.Accept.ParseAdd(url.StartsWith(Base)?"application/json":"text/plain");
                 client.DefaultRequestHeaders.CacheControl=new System.Net.Http.Headers.CacheControlHeaderValue{NoCache=true,NoStore=true};
